@@ -1,0 +1,17 @@
+Recipe,RecipeDB ID,Step,Original instruction,Action,Ingredients,Utensil/container,Time,Temperature/condition,Notes,Predicted action,Predicted ingredients,Predicted utensil/container,Predicted time,Predicted temperature/condition
+Moroccan Potato Casserole,2774,1,Preheat oven to 350 degrees f.,,,,,,,Not detected,Not detected,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,2,"Combine garlic, 1/2 teaspoon salt, paprika, cumin, and cayenne in a food processor bowl.",,,,,,,Not detected,garlic; cumin,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,3,Process until mixture forms a paste.,,,,,,,Not detected,Not detected,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,4,"Add herbs, and pulse a few times to blend.",,,,,,,blend,Not detected,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,5,"Add lemon juice, vinegar, and 2 to 3 tablespoons olive oil.",,,,,,,Not detected,Not detected,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,6,Blend.,,,,,,,blend,Not detected,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,7,Season to taste with salt.,,,,,,,Not detected,Not detected,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,8,"In a large bowl, combine potatoes, peppers, and celery.",,,,,,,Not detected,Not detected,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,9,"Season with salt, and toss with herb sauce.",,,,,,,Not detected,Not detected,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,10,Transfer to a large shallow baking dish.,,,,,,,Not detected,Not detected,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,11,Scatter tomatoes among the potato mixture.,,,,,,,Not detected,Not detected,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,12,"Drizzle 1 to 2 tablespoons oil over top, and cover with foil.",,,,,,,Not detected,Not detected,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,13,Bake for 35 minutes.,,,,,,,Not detected,Not detected,Not detected,35 minutes,Not detected
+Moroccan Potato Casserole,2774,14,Remove foil.,,,,,,,Not detected,Not detected,Not detected,Not detected,Not detected
+Moroccan Potato Casserole,2774,15,"Continue baking until vegetables are tender, 20 to 30 minutes.",,,,,,,Not detected,vegetables,Not detected,20–30 minutes,Not detected
+Moroccan Potato Casserole,2774,16,Serve warm.,,,,,,,Not detected,Not detected,Not detected,Not detected,Not detected

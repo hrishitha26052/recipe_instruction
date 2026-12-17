@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Instruction Parser | Pilot</title>
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d2330;background:#f4f6fa}*{box-sizing:border-box}body{margin:0;padding:38px 18px 60px}main{max-width:980px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#566b96}.hero{display:flex;justify-content:space-between;gap:24px;align-items:end;margin:10px 0 24px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0;letter-spacing:-.04em}.hero p{max-width:590px;color:#667085;line-height:1.55;margin:12px 0 0}.badge{white-space:nowrap;border-radius:999px;background:#fff0d8;color:#89551c;padding:9px 13px;font-size:12px;font-weight:700}.card{background:#fff;border:1px solid #e6e9f0;border-radius:16px;padding:24px;margin:16px 0;box-shadow:0 8px 28px #23335308}.card h2{font-size:19px;margin:0 0 7px}.muted{font-size:13px;color:#697386;line-height:1.55;margin:0 0 18px}.metrics{width:100%;border-collapse:collapse;font-size:14px}.metrics th,.metrics td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f4}.metrics th{font-size:11px;color:#70798a;text-transform:uppercase;letter-spacing:.06em}.metrics tr:last-child td{border-bottom:0}.metrics td:nth-child(2){font-weight:700;font-variant-numeric:tabular-nums}.warning{margin-top:15px;padding:12px 14px;border-radius:10px;background:#fff8ea;color:#70541f;font-size:13px;line-height:1.55}.sample{background:#f7f8fb;padding:15px;border-radius:11px;font:13px/1.55 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.sample strong{color:#354b75}.parser{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}.field{display:grid;gap:7px}.field label{font-weight:700;font-size:13px}.field textarea{width:100%;min-height:96px;padding:13px;border:1px solid #d8deea;border-radius:10px;font:14px/1.5 inherit;resize:vertical}.field textarea:focus{outline:3px solid #dce7ff;border-color:#7793d0}button{height:43px;border:0;border-radius:10px;padding:0 18px;background:#355bb7;color:white;font-weight:700;font-size:14px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.result{margin-top:17px}.result pre{overflow:auto;background:#182235;color:#e6edf8;padding:17px;border-radius:10px;font:12px/1.6 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.status{min-height:18px;margin:10px 0 0;font-size:13px;color:#52617a}.foot{font-size:12px;color:#7a8392;text-align:center;margin:24px 0 0}@media(max-width:680px){body{padding:24px 13px 40px}.hero{display:block}.badge{display:inline-block;margin-top:15px}.card{padding:18px}.parser{grid-template-columns:1fr}.parser button{width:100%}.metrics{font-size:12px}.metrics th,.metrics td{padding:10px 5px}}
+.recipe-list{display:grid;gap:12px}.recipe-group{border:1px solid #e6e9f0;border-radius:11px;padding:14px}.recipe-group h3{font-size:14px;margin:0 0 10px}.example-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #f0f2f6}.example-row code{font:12px/1.5 ui-monospace,SFMono-Regular,monospace;color:#46516a}.example-row button{height:34px;flex:none;padding:0 12px;font-size:12px}@media(max-width:680px){.example-row{align-items:flex-start}.example-row code{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Computational gastronomy · prototype</div>
+<header class="hero"><div><h1>Recipe Instruction Parser</h1><p>Turn one cooking instruction into a structured result. This page shows the pilot evaluation and lets you try the current API.</p></div><div class="badge">Preliminary baseline · 16-step sample</div></header>
+<section class="card" aria-labelledby="results-title">
+<h2 id="results-title">Held-out sample: field accuracy</h2>
+<p class="muted">16 steps from Moroccan Potato Casserole (RecipeDB ID 2774). These scores evaluate a separate frozen Python baseline, not the interactive Node API below.</p>
+<table class="metrics"><thead><tr><th>Field</th><th>Exact match</th><th>Accuracy</th><th>Recall</th></tr></thead><tbody>
+<tr><td>Action</td><td>1 / 16</td><td>6.2%</td><td>6.2%</td></tr>
+<tr><td>Ingredients</td><td>7 / 16</td><td>43.8%</td><td>15.0%</td></tr>
+<tr><td>Utensils / containers</td><td>10 / 16</td><td>62.5%</td><td>0.0%</td></tr>
+<tr><td>Time</td><td>16 / 16</td><td>100%</td><td>100%</td></tr>
+<tr><td>Temperature / condition</td><td>14 / 16</td><td>87.5%</td><td>0.0%</td></tr>
+</tbody></table>
+<div class="warning"><strong>Evaluation note:</strong> Labels were prepared manually for this small pilot; no CoSyLab annotations were used. The Python baseline missed both explicit temperatures and most new action, ingredient, and utensil terms. The interactive Node API has not been scored on this sample.</div>
+</section>
+<section class="card" aria-labelledby="sample-title">
+<h2 id="sample-title">Example from the sample</h2><p class="muted">Instruction and manual reference label:</p>
+<div class="sample"><strong>Input</strong>
+Preheat oven to 350 degrees f.
+
+<strong>Reference</strong>
+Action: preheat
+Ingredients: []
+Utensils: ["oven"]
+Time: null
+Temperature: 350°F</div>
+</section>
+<section class="card" aria-labelledby="recipes-title">
+<h2 id="recipes-title">More recipe examples</h2><p class="muted">Try instructions from different recipes to see actions and extracted fields. Select an example to load it into the parser below.</p>
+<div class="recipe-list">
+<div class="recipe-group"><h3>Chinese-Style Five Spice Rub</h3>
+<div class="example-row"><code>Grind the anise pods, cloves, peppercorns, fennel, and cinnamon in a spice mill or with a mortar and pestle to a fine powder.</code><button type="button" data-instruction="Grind the anise pods, cloves, peppercorns, fennel, and cinnamon in a spice mill or with a mortar and pestle to a fine powder.">Try example</button></div>
+<div class="example-row"><code>Store in a sealed container in a cool dark place until needed.</code><button type="button" data-instruction="Store in a sealed container in a cool dark place until needed.">Try example</button></div></div>
+<div class="recipe-group"><h3>Lentil and Vegetable Soup</h3>
+<div class="example-row"><code>Place 3 cups water, lentils, tomato, carrot, onion, garlic, and chicken bouillon in a stockpot over medium heat.</code><button type="button" data-instruction="Place 3 cups water, lentils, tomato, carrot, onion, garlic, and chicken bouillon in a stockpot over medium heat.">Try example</button></div>
+<div class="example-row"><code>Cook until vegetables and lentils are softened, 20 to 25 minutes.</code><button type="button" data-instruction="Cook until vegetables and lentils are softened, 20 to 25 minutes.">Try example</button></div>
+<div class="example-row"><code>Blend vegetable and lentil mixture with an immersion blender until smooth.</code><button type="button" data-instruction="Blend vegetable and lentil mixture with an immersion blender until smooth.">Try example</button></div></div>
+<div class="recipe-group"><h3>Moroccan Potato Casserole</h3>
+<div class="example-row"><code>Preheat oven to 350 degrees f.</code><button type="button" data-instruction="Preheat oven to 350 degrees f.">Try example</button></div>
+<div class="example-row"><code>Continue baking until vegetables are tender, 20 to 30 minutes.</code><button type="button" data-instruction="Continue baking until vegetables are tender, 20 to 30 minutes.">Try example</button></div></div>
+</div></section>
+<section class="card" aria-labelledby="try-title">
+<h2 id="try-title">Try the API</h2><p class="muted">Paste one instruction, then click Parse. The response comes from <code>POST /parse</code>.</p>
+<form id="parse-form" class="parser"><div class="field"><label for="instruction">Recipe instruction</label><textarea id="instruction" maxlength="5000">Preheat oven to 350 degrees f.</textarea></div><button id="parse-button" type="submit">Parse instruction</button></form>
+<p id="status" class="status" aria-live="polite"></p><div id="result" class="result" hidden><pre id="output"></pre></div>
+</section>
+<p class="foot">Rule-based prototype · results may be incomplete · no RecipeDB annotations are used by the current parser.</p>
+</main>
+<script>
+const form=document.getElementById('parse-form'),input=document.getElementById('instruction'),button=document.getElementById('parse-button'),status=document.getElementById('status'),result=document.getElementById('result'),output=document.getElementById('output');
+async function parseCurrent(){const instruction=input.value.trim();if(!instruction){status.textContent='Enter an instruction first.';return}button.disabled=true;status.textContent='Parsing…';result.hidden=true;try{const response=await fetch('/parse',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({instruction})});const data=await response.json();if(!response.ok)throw new Error(data.error||'The request failed.');output.textContent=JSON.stringify(data,null,2);result.hidden=false;status.textContent='Done · response returned by POST /parse.'}catch(error){status.textContent=error.message||'Could not connect to the parser.'}finally{button.disabled=false}}
+form.addEventListener('submit',event=>{event.preventDefault();parseCurrent()});
+document.querySelectorAll('[data-instruction]').forEach(example=>example.addEventListener('click',()=>{input.value=example.dataset.instruction;document.getElementById('try-title').scrollIntoView({behavior:'smooth',block:'start'});parseCurrent()}));
+</script>
+</body>
+</html>
