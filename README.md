@@ -10,7 +10,7 @@ Requires Node.js 18 or newer. No API key or external service is needed.
 npm start
 ```
 
-Open <http://127.0.0.1:3002/>. The page contains field scores from the held-out Python baseline and selectable examples from three recipes. The interactive examples send requests to the Node API.
+Open <http://127.0.0.1:3002/>. The page contains field scores from the held-out Python baseline and selectable examples from three recipes. The browser demo runs the shared parser module client-side; the Node API is available separately at `POST /parse` when you run the server locally.
 
 ## API
 
@@ -60,3 +60,4 @@ python3 evaluate_heldout.py
 - `server.mjs` — Node.js HTTP server and API routes.
 - `parser.mjs` — rule-based instruction parser.
 - `evaluation/` — sample data, labels, predictions, baseline scripts, and reports.
+- `.github/workflows/pages.yml` — publishes the browser demo to GitHub Pages after pushes to `main`.

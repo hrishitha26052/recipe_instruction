@@ -12,7 +12,7 @@
 <body>
 <main>
 <div class="eyebrow">Computational gastronomy · prototype</div>
-<header class="hero"><div><h1>Recipe Instruction Parser</h1><p>Turn one cooking instruction into a structured result. This page shows the pilot evaluation and lets you try the current API.</p></div><div class="badge">Preliminary baseline · 16-step sample</div></header>
+<header class="hero"><div><h1>Recipe Instruction Parser</h1><p>Turn one cooking instruction into a structured result. Explore the pilot evaluation and try the parser in your browser.</p></div><div class="badge">Preliminary baseline · 16-step sample</div></header>
 <section class="card" aria-labelledby="results-title">
 <h2 id="results-title">Held-out sample: field accuracy</h2>
 <p class="muted">16 steps from Moroccan Potato Casserole (RecipeDB ID 2774). These scores evaluate a separate frozen Python baseline, not the interactive Node API below.</p>
@@ -52,15 +52,16 @@ Temperature: 350°F</div>
 <div class="example-row"><code>Continue baking until vegetables are tender, 20 to 30 minutes.</code><button type="button" data-instruction="Continue baking until vegetables are tender, 20 to 30 minutes.">Try example</button></div></div>
 </div></section>
 <section class="card" aria-labelledby="try-title">
-<h2 id="try-title">Try the API</h2><p class="muted">Paste one instruction, then click Parse. The response comes from <code>POST /parse</code>.</p>
+<h2 id="try-title">Try the parser</h2><p class="muted">Paste one instruction, then click Parse. The browser demo and Node API use the same parser module. The API route is <code>POST /parse</code>.</p>
 <form id="parse-form" class="parser"><div class="field"><label for="instruction">Recipe instruction</label><textarea id="instruction" maxlength="5000">Preheat oven to 350 degrees f.</textarea></div><button id="parse-button" type="submit">Parse instruction</button></form>
 <p id="status" class="status" aria-live="polite"></p><div id="result" class="result" hidden><pre id="output"></pre></div>
 </section>
 <p class="foot">Rule-based prototype · results may be incomplete · no RecipeDB annotations are used by the current parser.</p>
 </main>
-<script>
+<script type="module">
 const form=document.getElementById('parse-form'),input=document.getElementById('instruction'),button=document.getElementById('parse-button'),status=document.getElementById('status'),result=document.getElementById('result'),output=document.getElementById('output');
-async function parseCurrent(){const instruction=input.value.trim();if(!instruction){status.textContent='Enter an instruction first.';return}button.disabled=true;status.textContent='Parsing…';result.hidden=true;try{const response=await fetch('/parse',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({instruction})});const data=await response.json();if(!response.ok)throw new Error(data.error||'The request failed.');output.textContent=JSON.stringify(data,null,2);result.hidden=false;status.textContent='Done · response returned by POST /parse.'}catch(error){status.textContent=error.message||'Could not connect to the parser.'}finally{button.disabled=false}}
+import { parseInstruction } from './parser.mjs';
+function parseCurrent(){const instruction=input.value.trim();if(!instruction){status.textContent='Enter an instruction first.';return}button.disabled=true;status.textContent='Parsing…';result.hidden=true;try{const data=parseInstruction(instruction);output.textContent=JSON.stringify(data,null,2);result.hidden=false;status.textContent='Done · parsed in browser with the shared parser module.'}catch(error){status.textContent=error.message||'Could not parse the instruction.'}finally{button.disabled=false}}
 form.addEventListener('submit',event=>{event.preventDefault();parseCurrent()});
 document.querySelectorAll('[data-instruction]').forEach(example=>example.addEventListener('click',()=>{input.value=example.dataset.instruction;document.getElementById('try-title').scrollIntoView({behavior:'smooth',block:'start'});parseCurrent()}));
 </script>
