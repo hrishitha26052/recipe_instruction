@@ -4,7 +4,7 @@ A small project exploring how recipe instructions can be converted into structur
 
 ## Live demo
 
-Open the [Recipe Instruction Parser](https://hrishitha26052.github.io/recipe-instruction-parser-api/). You can try the parser and sample instructions from three recipes in your browser. The hosted page uses the shared parser module client-side; the Node.js API can be run locally using the instructions below.
+Open the [Recipe Instruction Parser](https://hrishitha26052.github.io/recipe_instruction/). You can try the parser and sample instructions from three recipes in your browser. The hosted page uses the shared parser module client-side; the Node.js API can be run locally using the instructions below.
 
 ## Run the Node API locally
 
