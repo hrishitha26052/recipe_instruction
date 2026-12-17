@@ -2,7 +2,11 @@
 
 A small project exploring how recipe instructions can be converted into structured fields: action, ingredients, utensils, time, and temperature or condition. It includes a Node.js API and browser demo, plus a separate Python baseline evaluation with manually prepared labels.
 
-## Run the API and demo
+## Live demo
+
+Open the [Recipe Instruction Parser](https://hrishitha26052.github.io/recipe-instruction-parser-api/). You can try the parser and sample instructions from three recipes in your browser. The hosted page uses the shared parser module client-side; the Node.js API can be run locally using the instructions below.
+
+## Run the Node API locally
 
 Requires Node.js 18 or newer. No API key or external service is needed.
 
@@ -10,7 +14,7 @@ Requires Node.js 18 or newer. No API key or external service is needed.
 npm start
 ```
 
-Open <http://127.0.0.1:3002/>. The page contains field scores from the held-out Python baseline and selectable examples from three recipes. The browser demo runs the shared parser module client-side; the Node API is available separately at `POST /parse` when you run the server locally.
+The Node API listens on port 3002 locally. Use the API routes below.
 
 ## API
 
